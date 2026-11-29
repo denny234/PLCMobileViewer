@@ -12,7 +12,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Extract Android project ZIP
-        run: unzip -o PLCMobileViewer_GitHub_FIXED.zip -d .
+        run: unzip -o PLCMobileViewer_V2_GitHub.zip -d .
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
