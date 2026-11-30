@@ -33,7 +33,7 @@ jobs:
   #    - name: Extract Android project ZIP
    #     run: unzip -o PLCMobileViewer_V11_GitHub.zip -d .
       - name: Rename any ZIP and extract Android project
-      run: |
+        run: |
           shopt -s nullglob
           files=(*.zip)
           if [ ${#files[@]} -eq 0 ]; then
