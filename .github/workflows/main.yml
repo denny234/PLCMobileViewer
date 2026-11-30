@@ -28,7 +28,7 @@ jobs:
 
       - name: Install Android SDK packages
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-      - name: Rename file
+      
       
   #    - name: Extract Android project ZIP
    #     run: unzip -o PLCMobileViewer_V11_GitHub.zip -d .
