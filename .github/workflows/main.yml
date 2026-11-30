@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'PLCMobileViewer_V11_GitHub.zip'
+      - 'PLCMobileViewer_GitHub.zip'
       - '.github/workflows/main.yml'
 
 jobs:
@@ -28,10 +28,21 @@ jobs:
 
       - name: Install Android SDK packages
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
-
-      - name: Extract Android project ZIP
-        run: unzip -o PLCMobileViewer_V11_GitHub.zip -d .
-
+      - name: Rename file
+      
+  #    - name: Extract Android project ZIP
+   #     run: unzip -o PLCMobileViewer_V11_GitHub.zip -d .
+      - name: Rename any ZIP and extract Android project
+      run: |
+          shopt -s nullglob
+          files=(*.zip)
+          if [ ${#files[@]} -eq 0 ]; then
+           echo "Error: Tidak ada file .zip ditemukan"
+           exit 1
+           fi
+           mv "${files[0]}" PLCMobileViewer_GitHub.zip
+           unzip -o PLCMobileViewer_GitHub.zip -d .
+           
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
