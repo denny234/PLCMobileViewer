@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'PLCMobileViewer_V9_GitHub.zip'
+      - 'PLCMobileViewer_V10_GitHub.zip'
       - '.github/workflows/main.yml'
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - name: Extract Android project ZIP
-        run: unzip -o PLCMobileViewer_V9_GitHub.zip -d .
+        run: unzip -o PLCMobileViewer_V10_GitHub.zip -d .
 
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
